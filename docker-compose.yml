@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: erp_db
+    environment:
+      POSTGRES_USER: erpuser
+      POSTGRES_PASSWORD: MyPassword123
+      POSTGRES_DB: erpdatabase
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init-db:/docker-entrypoint-initdb.d
+
+  app:
+    build: .
+    container_name: erp_app
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
